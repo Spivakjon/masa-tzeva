@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>דרך ההתמודדות — מסע של גילוי, צבע וריפוי</title>
+<meta name="description" content="חוברת אינטראקטיבית: 25 תחנות של מסע התמודדות, בצבע וביצירה.">
+<meta property="og:title" content="דרך ההתמודדות — מסע של גילוי, צבע וריפוי">
+<meta property="og:description" content="איך עט פיילוט אחד וכמה טושים צבעוניים הפכו לכלים של ריפוי ושל ביטוי רגשי…">
+<meta property="og:image" content="img/25.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ec;
+  --ink:#33302b;
+  --soft:#6f675c;
+  --card:#fffdf8;
+  --line:#d9cfbf;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Heebo',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+/* ── progress bar ── */
+#progress{
+  position:fixed;top:0;right:0;height:4px;width:0;
+  background:linear-gradient(to left,#e85d75,#f2a541,#7fb069,#4ea5d9,#9b5de5);
+  z-index:50;transition:width .15s linear;border-radius:0 0 0 4px;
+}
+/* ── hero ── */
+.hero{
+  min-height:88svh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:48px 24px 32px;position:relative;
+}
+.hero .dots{font-size:1.6rem;letter-spacing:.35em;margin-bottom:18px}
+.hero h1{
+  font-family:'Frank Ruhl Libre',serif;font-weight:900;
+  font-size:clamp(2rem,8vw,3.2rem);line-height:1.25;max-width:15ch;
+}
+.hero h1 .grad{
+  background:linear-gradient(90deg,#e85d75,#f2a541,#7fb069,#4ea5d9,#9b5de5);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{
+  margin-top:18px;font-size:1.05rem;color:var(--soft);max-width:30ch;font-weight:300;
+}
+.hero .start{
+  margin-top:36px;
+  font-family:'Heebo',sans-serif;font-weight:500;font-size:1rem;
+  color:var(--ink);text-decoration:none;
+  border:1.5px solid var(--ink);border-radius:999px;
+  padding:12px 30px;background:transparent;
+  transition:background .25s,color .25s;
+}
+.hero .start:active,.hero .start:hover{background:var(--ink);color:var(--bg)}
+.hero .hint{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  color:var(--soft);font-size:1.4rem;animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+/* ── timeline ── */
+.timeline{
+  max-width:520px;margin:0 auto;padding:24px 22px 40px;position:relative;
+}
+.timeline::before{
+  content:"";position:absolute;top:0;bottom:0;right:50%;width:0;
+  border-right:2px dashed var(--line);
+}
+.step{
+  position:relative;
+  padding:34px 0 30px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  opacity:0;transform:translateY(36px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.step.show{opacity:1;transform:none}
+.badge{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--bg);
+  border:2.5px solid var(--c,#e85d75);color:var(--c,#e85d75);
+  font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.35rem;
+  display:flex;align-items:center;justify-content:center;
+  z-index:2;position:relative;
+}
+.frame{
+  margin-top:20px;
+  background:var(--card);
+  padding:12px 12px 12px;
+  border-radius:14px;
+  box-shadow:0 10px 28px rgba(70,55,30,.14),0 2px 6px rgba(70,55,30,.08);
+  transform:rotate(var(--tilt,-1.2deg));
+  transition:transform .3s ease;
+  cursor:zoom-in;border:none;
+}
+.frame:active{transform:rotate(0deg) scale(.98)}
+.frame img{
+  display:block;width:min(58vw,215px);height:auto;border-radius:8px;
+}
+.step h2{
+  font-family:'Frank Ruhl Libre',serif;font-weight:700;
+  font-size:1.3rem;line-height:1.35;
+  margin-top:22px;max-width:22ch;
+  color:var(--ink);
+}
+.step h2 .slash{color:var(--c,#e85d75);font-weight:900}
+.step p{
+  margin-top:10px;max-width:36ch;
+  font-size:1rem;font-weight:300;color:#4a453d;
+}
+.step .underline{
+  width:44px;height:4px;border-radius:4px;margin-top:16px;
+  background:var(--c,#e85d75);opacity:.55;
+}
+/* ── outro ── */
+.outro{
+  text-align:center;padding:56px 28px 90px;max-width:520px;margin:0 auto;
+}
+.outro .dots{font-size:1.3rem;letter-spacing:.3em;margin-bottom:14px}
+.outro h3{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.5rem}
+.outro p{color:var(--soft);margin-top:10px;font-weight:300}
+/* ── lightbox ── */
+#lightbox{
+  position:fixed;inset:0;background:rgba(30,25,18,.93);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  z-index:100;padding:20px;
+}
+#lightbox.open{display:flex}
+#lightbox img{
+  max-width:92vw;max-height:64svh;border-radius:10px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  background:#fff;padding:8px;
+}
+#lightbox .cap{
+  color:#f5efe4;margin-top:16px;text-align:center;max-width:34ch;
+  font-family:'Frank Ruhl Libre',serif;font-size:1.15rem;line-height:1.4;
+}
+#lightbox .num{color:#c9bda9;font-size:.9rem;margin-top:4px}
+#lightbox .nav{
+  display:flex;gap:14px;margin-top:20px;
+}
+#lightbox .nav button{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:999px;padding:9px 22px;font-family:'Heebo',sans-serif;
+  font-size:1rem;cursor:pointer;
+}
+#lightbox .close{
+  position:absolute;top:calc(14px + env(safe-area-inset-top));left:18px;
+  background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1;
+}
+/* ── back to top ── */
+#toTop{
+  position:fixed;bottom:18px;left:16px;z-index:40;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--ink);color:var(--bg);border:none;font-size:1.2rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+#toTop.show{opacity:.9;pointer-events:auto}
+@media (min-width:600px){
+  .frame img{width:240px}
+}
+@media (prefers-reduced-motion:reduce){
+  .step{transition:none;opacity:1;transform:none}
+  .hero .hint{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="dots">🔴🟠🟢🔵🟣</div>
+  <h1>דרך ההתמודדות<br><span class="grad">מסע של גילוי, צבע וריפוי</span></h1>
+  <p class="sub">איך עט פיילוט אחד וכמה טושים צבעוניים הפכו לכלים של ריפוי ושל ביטוי רגשי…</p>
+  <a class="start" href="#s1">התחילו את המסע ↓</a>
+  <div class="hint">↓</div>
+</header>
+
+<main class="timeline" id="tl"></main>
+
+<footer class="outro">
+  <div class="dots">🌸🌿☀️</div>
+  <h3>המסע הבא כבר התחיל</h3>
+  <p>25 תחנות, אינספור צבעים, ולב אחד אמיץ.</p>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true">
+  <button class="close" aria-label="סגירה">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="num" id="lbNum"></div>
+  <div class="nav">
+    <button id="lbPrev">→ הקודם</button>
+    <button id="lbNext">הבא ←</button>
+  </div>
+</div>
+
+<button id="toTop" aria-label="חזרה לראש הדף">↑</button>
+
+<script>
+const STEPS = [
+ {t:"בצעדים קטנים",s:"כל מסע מתחיל בצעד אחד",p:["עם ההבנה שהזמן דוחק והמלאכה מרובה, הגיעה גם התובנה של \"רגע, תנשמי\".","הדרך ארוכה, מתפתלת, מלאה בפרטים ועניינים, צריך ללכת בה בצעדים קטנים ומהירים.","היום אדאג להיום, מחר אדאג למחר, רק כך אוכל לשלוט במפלס החרדה. בהצלחה."]},
+ {t:"פרח לב הזהב",s:"מאין יבוא עזרי?",p:["חוסר ודאות הוא מצב מסוכן. ההמתנה לתוצאות מייצרת זמן למחשבות וספקולציות.","העולם לא יודע שאני בפניקה. מתכוננת לגרוע, מקווה לטוב, משדרת אופטימיות.","מנסה לפענח איך נראה פרח לב הזהב שלי? יספיק לי פרח אחד לרפואה? זר פרחים?"]},
+ {t:"המפץ בנקודות",s:"יש לך סרטן. תתמודדי.",p:["יופי. יש ודאות. אני יודעת. מבינה. בעצם לא מבינה. חכו שנייה. מה זה אומר? אמא'לה!","אין זמן להבין, אין דרך מהירה להפנים, רק רואה נקודות מתפזרות כמו רסיסים של רימון.","ברגע אחד הכל הופך לרקע לא רלוונטי, ואני חושבת לעצמי: \"כדאי שאכיר את האויב…\""]},
+ {t:"הגילוי מוקדם",s:"חדשות טובות בסך הכל",p:["היה לי טריק קבוע (לפחות) פעמיים בשבוע — שידכתי בין חפיפת ראש לבדיקת החמודות.","סיבוב אחד מכאן, עוד אחד משם, עטרה נהדרת והצבע מושלם. ככה בדרך כלל. לא הפעם :(","וואו, תפסתי את זה בזמן. איזה מזל. מזל נאחס! אבל החדשות טובות… מדובר בגילוי מוקדם!"]},
+ {t:"תמיד גם וגם וגם",s:"הטוב הרע והמכוער",p:["מספרת לעצמי שאני במצב טוב, יש נקודות אור ופתרונות ואפשר לצאת מזה. בטח.","מבינה שהולך להיות רע לתפארת, שהדרך תהיה איומה וכואבת. ושזה יבוא בגלים.","אני מבוהלת. אני לא רוצה לאבד את הצורה שלי. אני לא רוצה להיות חולה!"]},
+ {t:"אההההההה!",s:"הצונמי כבר כאן",p:["אני מוצפת. יותר מידי מחשבות וצבעים, לא מסוגלת להסביר במילים את הכאוס שאני.","ועכשיו גם לספר לכול אהוביי שיש לי סרטן, ושאני חייבת ניתוח, אבל אני אנצח. קטן עליי.","מציגה חזית של גיבורה, וכולם מאמינים. חוץ ממני. אני בפניקה (בלי קשר לטילים האירנים)."]},
+ {t:"אופק משתנה",s:"תתעשתי על עצמך!",p:["חייבת למצוא הגיון בבלאגן כדי לשרוד, להכניס דברים לפרופורציות ולנסות לנשום.","פתאום כל המחשבות מסתדרות לי בקטגוריות. שורות שורות של אפשרויות וכיוונים.","טווח שלם של צבעים וצורות שמוכיחים לי — אפשר להיות ברגע אחד גם שמחה וגם סובלת."]},
+ {t:"ככה מרגישה לי תמיכה",s:"עמוק בלב",p:["התמיכה פשוט מטורפת, לרגע אחד אני לא לבד, מוגנת ברשת ביטחון בלתי נתפסת.","אני מוקפת אהבה שמחזיקה אותי. בטוחה שהכוח שלי להתמודד עם הכל נובע משם.","זכיתי בבעל-על ובילדים מושלמים, במשפחה מחבקת, בחברים מהלב ובאנשים טובים בדרך."]},
+ {t:"תוכנית טיפול",s:"חבילת הכל כלול",p:["חזרתי משיחה עם האונקולוגית. עכשיו הסרטן הוא פרויקט עם משימות ולו\"ז, עד לניצחון.","צריכה להיכנס למסיבה הזויה של שיקויי רעל, מופע אור-קולי של קרינה וכדורים לקינוח.","צריכה להיפרד מעצמי כמו שאני, הגיהנום מתחיל עוד רגע. שיהיה לי בהצלחה."]},
+ {t:"כימו ‎#1",s:"סליחה, זה לא מה שהזמנתי",p:["בצעדים מהוססים נכנסת למחלקה, כולם נחמדים ומרגיעים. כל ההצגה הזאת רק בשבילי?","צינורות צולבים חונקים אותי, כאב מפלח כל תא בגוף שלי, שורף לי בורידים ובא לי להקיא.","רוצה לצרוח תניחו לי, תעצרו את הסיוט הזה, ומבינה שאני מסטולה ולא יוצא לי קול."]},
+ {t:"כדוריות או לא להיות",s:"אדום עולה",p:["הכימו ממשיך גם בבית. המסיבה של אתמול לא הספיקה, שמרו לי עוד משהו להיום.","צריכה לקבל זריקה שתחדש את מלאי הכדוריות בדם ותעזור לי להתחזק לסבב הבא…","על משככי כאבים, מזעיקה חברה אמיצה שתזריק לי, מדמיינת איך התאים מתחלקים."]},
+ {t:"במיון",s:"סרט אימה",p:["זהו. זה הסוף שלי, אני הולכת למות. אני לא נושמת, משותקת מכאב. חייבת רופא!","לא יודעת איך הגענו למיון, זוכרת רק דרך ארוכה של חוסר אונים וזעקות שבר, לא רק שלי.","ואז הבנו, בזכות רופאה אחת שאין כמותה (גיסתי היקרה), שהכל בגלל הזריקה הארורה."]},
+ {t:"עם או בלי אני מלכה",s:"קרחת",p:["אני קשורה לשיער שלי. לא מסוגלת לדמיין אותי בלעדיו, אני כמו שמשון, הכוח שלי בשיער!","החלטתי שמהלימון המר הזה תצא לימונדה מחוזקת, לימונצ'לו… אני מלכה גם בלי הרעמה.","באירוע משוגע של גלאח, אחד אחרי השני, כולנו יצאנו קרחים, בוכים, צוחקים, מתרגלים."]},
+ {t:"כימו ‎#2",s:"בהזיות",p:["לא רוצה להיכנס לסרט הזה שוב. מבקשת לנסות אולי דרך אחרת? בלי כל הדרמה?","לאחר התייעצות מהירה של הצוות הרפואי, החליטו לשנות לי מינונים ואת רצף העירויים.","כן, ככה יותר טוב. מרגישה שאני על ענן שלוקח אותי למסע מפותל בורידים שלי. הזיות."]},
+ {t:"אין אני אין אותי",s:"תמונה קשה",p:["רע לי. כואב לי. זה עוד מעט יעבור, אני מבינה. אבל השיער, לשיער ייקח שנים להחלים.","צומצמתי לראש קירח, חסר-כול ומשונה. לא רוצה להביט במראה. זאת לא אני. נשברת.","כולם מחמיאים לי, מנסים לעודד, יפה לך ככה, מבליט לך ת'עיניים… על מי אתם עובדים?!"]},
+ {t:"מודה אני",s:"ספירת מלאי",p:["אור קטן מאיר חושך גדול. מחליטה לנסות לספור את מה שעושה לי טוב בלב ומוצאת המון!","זוגיות נהדרת, ילדים לתפארת, משפחה תומכת, חברים טובים, פרח, חיוך ושמש מלטפת.","בחיי. זה עובד! תודה עליכם!!! מבטיחה לעצמי לשים לב לאור, הוא זה שמגרש את הקושי."]},
+ {t:"כימו ‎#3",s:"חג (לא) שמח",p:["קיוותי שאולי פעם שלישית זה עם גלידה, התאכזבתי שלא והרגשתי — אני צריכה חיבוק.","לא, אני לא משוגעת, אני לגמרי מתמודדת. תראו, אני מסוגלת לצחוק ולבכות בו-זמנית.","בלוח שלי יש מקום לכל תחושה ומחשבה, גם לטובה וגם לרעה, וגם לאלה שאין להם מילה."]},
+ {t:"ואיזה צורה יש לי?",s:"אין לי",p:["אין לי צורה, אני יצורה. כל הצבעים שבעולם לא יכולים להסתיר את הזוועה.","מסתכלת במראה בטעות… כלום לא נשאר ממני. הכל מורעל ומצולק, מבפנים ומבחוץ.","מתמודדת עלאק. מה זה? מאיפה בכלל מתחילים לשקם חורבן שכזה, לעזאזל?!"]},
+ {t:"הטופוגרפיה שלי",s:"מפת התמצאות",p:["אז יצאתי לטיול על שביל הבריאות שלי. הנוף לא מזמין, למרות הגיוון והדרכים המתפתלות.","לפעמים כשלוקחים צעד אחורה, רואים דברים בפרספקטיבה אחרת. אז ניסיתי. רעיון גרוע!","יש אנשים שאוספים מטבעות, או תארים… אבל לא אני! אני אוספת חולירות משונות…"]},
+ {t:"כימו ‎#4",s:"בידיים רועדות",p:["אני מנסה, באמת שאני מנסה. בדמיון שלי אני משחקת סולמות וחבלים. רוצה לנצח.","אבל די! לא יכולה לספוג יותר, הורידים מתפוררים לי, הידיים רועדות וקשה כבר לנשום.","חושבת לעצמי: האם המחיר שווה את זה? האם הנזקים המצטברים הפיכים?"]},
+ {t:"מפלצת",s:"דיוקן עצמי",p:["הגוף שלי מעוות והנפש שלי מרוסקת. אני היא המפלצת שעומדת מולך, חלולה.","לא מסוגלת לסבול עוד. תניחו לי. לא נשאר בי צבע או צורה, רק צעקה בלי קול.","והרופאה אומרת שצריך לעבור לשיטת עינויים אחרת — שריפה עם קרינה מייננת."]},
+ {t:"הכל קשור",s:"תרשים זרימה",p:["למה הדברים כל כך מסובכים אצלי? אולי אני פשוט אובר דרמטית? מתבכיינת?","רק אני מבינה שהכל קשור? הבריאות למשפחה, החברים לעבודה, המוח והכוח. הכל!","אז מנסחת לי מנטרות מחזקות: זה תהליך. הכל יסתדר. את בדרך הנכונה. לאט לאט."]},
+ {t:"עבר כימו עתיד",s:"מציאות אחרת",p:["העולם נראה שונה כי אני אחרת. עומדת על הגשר המבעבע שנוצר בין העולמות שלי.","מצד אחד העולם המוכר והדהוי שלי, ומולו העתיד חד וברור מתמיד, מזמין ממש.","זו לא באמת החלטה, זו המציאות שלי עכשיו, ואני חייבת להתיידד איתה."]},
+ {t:"גם שחור הוא צבע",s:"בהשלמה",p:["יש לי מסר חשוב לעצמי: אלה החיים שלך, תבחרי מה שטוב לך, ואל תחכי למחר.","תני מקום לכל רגש ותחושה, גם לתסכול לכאב ולקושי, כי מהם צומחת העוצמה.","תניחי לרעשי הרקע, את נהדרת כמו שאת, עם כל הצבעים והצורות שלך."]},
+ {t:"עץ האומץ",s:"לחלום, להגשים, לגדול",p:["על נדנדה, בין ארץ ושמיים, אני החרדה ואני האמיצה יושבות יחד ומדברות בכנות.","יש כל כך הרבה חלומות חדשים להגשים, במה כדאי שנתחיל?","המסע הבא שלי כבר התחיל, אני מתמודדת איתו ממש כאן ועכשיו, באומץ מול כולם."]}
+];
+
+const COLORS = ["#e85d75","#f2a541","#7fb069","#4ea5d9","#9b5de5","#ef8354","#3fa39a","#d95d9c"];
+const pad = n => String(n).padStart(2,"0");
+
+const tl = document.getElementById("tl");
+tl.innerHTML = STEPS.map((st,i)=>{
+  const c = COLORS[i % COLORS.length];
+  const tilt = (i % 2 ? 1.4 : -1.4) + "deg";
+  return `<section class="step" id="s${i+1}" style="--c:${c};--tilt:${tilt}">
+    <div class="badge">${i+1}</div>
+    <button class="frame" data-i="${i}" aria-label="הגדלת הציור: ${st.t}">
+      <img src="img/${pad(i+1)}.png" alt="${st.t} — ${st.s}" loading="lazy">
+    </button>
+    <h2>${st.t} <span class="slash">/</span> ${st.s}</h2>
+    <p>${st.p.join(" ")}</p>
+    <div class="underline"></div>
+  </section>`;
+}).join("");
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll(".step").forEach(s=>io.observe(s));
+
+/* progress + back-to-top */
+const prog = document.getElementById("progress"), toTop = document.getElementById("toTop");
+addEventListener("scroll",()=>{
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  prog.style.width = (p*100)+"%";
+  toTop.classList.toggle("show", h.scrollTop > 900);
+},{passive:true});
+toTop.onclick = ()=>scrollTo({top:0,behavior:"smooth"});
+
+/* lightbox */
+const lb = document.getElementById("lightbox"),
+      lbImg = document.getElementById("lbImg"),
+      lbCap = document.getElementById("lbCap"),
+      lbNum = document.getElementById("lbNum");
+let cur = 0;
+function openLB(i){
+  cur = (i + STEPS.length) % STEPS.length;
+  lbImg.src = `img/${pad(cur+1)}.png`;
+  lbImg.alt = STEPS[cur].t;
+  lbCap.textContent = `${STEPS[cur].t} / ${STEPS[cur].s}`;
+  lbNum.textContent = `${cur+1} מתוך 25`;
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeLB(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+document.querySelectorAll(".frame").forEach(f=>f.onclick = ()=>openLB(+f.dataset.i));
+lb.querySelector(".close").onclick = closeLB;
+document.getElementById("lbPrev").onclick = ()=>openLB(cur-1);
+document.getElementById("lbNext").onclick = ()=>openLB(cur+1);
+lb.onclick = e=>{ if(e.target === lb) closeLB(); };
+addEventListener("keydown",e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key === "Escape") closeLB();
+  if(e.key === "ArrowRight") openLB(cur-1);
+  if(e.key === "ArrowLeft") openLB(cur+1);
+});
+/* swipe in lightbox */
+let tx = null;
+lb.addEventListener("touchstart",e=>tx = e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{
+  if(tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx) > 50) openLB(dx > 0 ? cur-1 : cur+1);
+  tx = null;
+},{passive:true});
+</script>
+</body>
+</html>
